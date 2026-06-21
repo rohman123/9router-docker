@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  9router:
+    build:
+      context: ./app
+      dockerfile: ../Dockerfile
+    container_name: 9router
+    restart: always
+    ports:
+      - "20128:20128"
+    environment:
+      - PORT=20128
+      - NODE_ENV=production
+    volumes:
+      - 9router-data:/app/.9router
+
+volumes:
+  9router-data:
